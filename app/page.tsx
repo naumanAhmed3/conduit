@@ -6,18 +6,18 @@ export const dynamic = 'force-dynamic';
 const TOOLS = [
   {
     name: 'search_knowledge_base',
-    desc: 'Hybrid / vector / keyword search over the corpus, returning ranked documents.',
     params: 'query · mode · category?',
+    desc: 'Hybrid, vector, or keyword search over the corpus, returning ranked documents.',
   },
   {
     name: 'get_document',
-    desc: 'Fetch the full text of one document by its id.',
     params: 'id',
+    desc: 'Fetch the full text of one document by its identifier.',
   },
   {
     name: 'list_categories',
-    desc: 'List every category in the knowledge base with its document count.',
     params: '—',
+    desc: 'List every category in the knowledge base with its document count.',
   },
 ];
 
@@ -37,48 +37,51 @@ export default async function Home() {
 
   return (
     <div className="min-h-screen">
-      <div className="max-w-3xl mx-auto px-6 py-12">
-        {/* Header */}
-        <header className="flex items-center gap-3 cd-fade">
-          <span className="grid place-items-center w-10 h-10 rounded-xl bg-brand/15 ring-1 ring-brand/30 text-brand">
-            <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-              <rect x="3" y="8.5" width="7" height="7" rx="2" />
-              <rect x="14" y="8.5" width="7" height="7" rx="2" />
-              <path d="M10 12h4" strokeLinecap="round" />
-            </svg>
+      {/* Masthead */}
+      <header className="border-b border-line">
+        <div className="max-w-3xl mx-auto px-7 h-16 flex items-baseline gap-4">
+          <span className="font-display text-[26px] font-semibold tracking-[-0.02em] leading-none self-center">
+            Conduit
           </span>
-          <div>
-            <h1 className="text-lg font-semibold tracking-tight">Conduit</h1>
-            <p className="text-[12px] text-neutral-500">
-              Model Context Protocol server
-            </p>
-          </div>
-          <span className="ml-auto inline-flex items-center gap-1.5 text-[11px] font-mono text-ok bg-ok/10 ring-1 ring-ok/20 rounded-full px-2.5 py-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-ok" />
+          <span className="hidden sm:block font-display italic text-[15px] text-muted self-center">
+            a Model Context Protocol server
+          </span>
+          <span className="ml-auto self-center inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ok">
+            <span className="w-1.5 h-1.5 rounded-full bg-ok pulse-dot" />
             live
           </span>
-        </header>
+        </div>
+      </header>
 
-        {/* Intro */}
-        <p className="mt-6 text-[15px] text-neutral-300 leading-relaxed">
-          Conduit is an <span className="text-brand">MCP server</span> that puts
-          a real retrieval engine behind the Model Context Protocol. It exposes{' '}
-          <a href="https://sift-orpin.vercel.app" target="_blank" rel="noreferrer" className="text-brand hover:underline">Sift</a>
-          &apos;s pgvector hybrid search — vector, keyword and Reciprocal-Rank-Fusion
-          retrieval over an 84-document knowledge base — as MCP{' '}
-          <span className="text-neutral-100">tools</span>,{' '}
-          <span className="text-neutral-100">resources</span> and{' '}
-          <span className="text-neutral-100">prompts</span>, so any MCP client —
-          Claude included — can search it.
-        </p>
+      <main className="max-w-3xl mx-auto px-7 pb-20">
+        {/* Hero */}
+        <section className="pt-14 pb-10 rise">
+          <h1 className="font-display text-[40px] sm:text-[50px] leading-[1.06] tracking-[-0.025em] font-semibold">
+            A retrieval engine,
+            <br />
+            spoken in <span className="italic text-accent">protocol</span>.
+          </h1>
+          <p className="mt-5 text-[15px] leading-relaxed text-muted max-w-xl">
+            Conduit puts a real pgvector hybrid-search engine behind the Model
+            Context Protocol — exposing{' '}
+            <a
+              href="https://sift-orpin.vercel.app"
+              target="_blank"
+              rel="noreferrer"
+              className="text-ink underline decoration-line underline-offset-2 hover:decoration-accent"
+            >
+              Sift
+            </a>
+            &apos;s 84-document knowledge base as MCP tools, resources and
+            prompts, so any client — Claude included — can search it.
+          </p>
+        </section>
 
         {/* Endpoint */}
-        <section className="mt-7">
-          <h2 className="text-[11px] uppercase tracking-wide text-neutral-500 mb-2">
-            Endpoint · Streamable HTTP
-          </h2>
-          <div className="flex items-center gap-2 rounded-xl bg-surface ring-1 ring-edge px-4 py-3">
-            <code className="flex-1 text-[13px] font-mono text-brand break-all">
+        <section className="rise" style={{ animationDelay: '60ms' }}>
+          <Label>Endpoint · Streamable HTTP</Label>
+          <div className="mt-2 flex items-center gap-3 bg-card border border-line rounded-lg px-4 py-3">
+            <code className="flex-1 font-mono text-[13.5px] text-accent break-all">
               {endpoint}
             </code>
             <Copy text={endpoint} />
@@ -86,48 +89,56 @@ export default async function Home() {
         </section>
 
         {/* Connect */}
-        <section className="mt-7">
-          <h2 className="text-sm font-semibold text-neutral-200 mb-2.5">
+        <section className="mt-10 rise" style={{ animationDelay: '120ms' }}>
+          <h2 className="font-display text-[24px] tracking-[-0.015em]">
             Connect from Claude Desktop
           </h2>
-          <p className="text-[13px] text-neutral-400 mb-2.5 leading-relaxed">
-            Add this to <code className="font-mono text-neutral-300">claude_desktop_config.json</code>,
-            or open the endpoint in any MCP client (try the companion{' '}
-            <a href="https://probe-topaz.vercel.app" target="_blank" rel="noreferrer" className="text-brand hover:underline">MCP inspector</a>).
+          <p className="mt-1.5 text-[14px] text-muted leading-relaxed">
+            Add this to <Code>claude_desktop_config.json</Code>, or open the
+            endpoint in any MCP client — try the companion{' '}
+            <a
+              href="https://probe-topaz.vercel.app"
+              target="_blank"
+              rel="noreferrer"
+              className="text-ink underline decoration-line underline-offset-2 hover:decoration-accent"
+            >
+              Probe inspector
+            </a>
+            .
           </p>
-          <div className="rounded-xl bg-surface ring-1 ring-edge overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-2 border-b border-edge-soft">
-              <span className="text-[11px] font-mono text-neutral-500">
+          <div className="mt-3 rounded-lg overflow-hidden bg-code">
+            <div className="flex items-center justify-between px-4 py-2 border-b border-white/10">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/35">
                 claude_desktop_config.json
               </span>
               <Copy text={claudeConfig} />
             </div>
-            <pre className="px-4 py-3 text-[12px] font-mono text-neutral-300 overflow-x-auto leading-relaxed">
+            <pre className="px-4 py-3.5 font-mono text-[12.5px] leading-relaxed text-[#cdc8bd] overflow-x-auto">
               {claudeConfig}
             </pre>
           </div>
         </section>
 
         {/* Tools */}
-        <section className="mt-8">
-          <h2 className="text-sm font-semibold text-neutral-200 mb-3">
+        <section className="mt-11 rise" style={{ animationDelay: '180ms' }}>
+          <h2 className="font-display text-[24px] tracking-[-0.015em] pb-2.5 border-b border-line">
             Tools
           </h2>
-          <div className="space-y-2.5">
+          <div>
             {TOOLS.map((t) => (
               <div
                 key={t.name}
-                className="rounded-xl bg-surface ring-1 ring-edge px-4 py-3"
+                className="py-4 border-b border-line-soft"
               >
-                <div className="flex items-center gap-2 flex-wrap">
-                  <code className="text-[13px] font-mono text-brand">
+                <div className="flex items-baseline gap-3 flex-wrap">
+                  <code className="font-mono text-[14px] text-accent">
                     {t.name}
                   </code>
-                  <span className="text-[10.5px] font-mono text-neutral-500 bg-surface-2 ring-1 ring-edge rounded px-1.5 py-0.5">
+                  <span className="font-mono text-[11px] text-muted">
                     {t.params}
                   </span>
                 </div>
-                <p className="mt-1 text-[12.5px] text-neutral-400 leading-relaxed">
+                <p className="mt-1 text-[13.5px] text-ink/70 leading-relaxed">
                   {t.desc}
                 </p>
               </div>
@@ -136,36 +147,36 @@ export default async function Home() {
         </section>
 
         {/* Resources + Prompts */}
-        <section className="mt-6 grid sm:grid-cols-2 gap-3">
-          <div className="rounded-xl bg-surface ring-1 ring-edge px-4 py-3">
-            <h3 className="text-[13px] font-semibold text-neutral-200">
+        <section className="mt-9 grid sm:grid-cols-2 gap-7 rise" style={{ animationDelay: '220ms' }}>
+          <div>
+            <h3 className="font-display text-[19px] tracking-[-0.01em]">
               Resources
             </h3>
-            <p className="mt-1 text-[12.5px] text-neutral-400 leading-relaxed">
+            <p className="mt-1.5 text-[13.5px] text-ink/70 leading-relaxed">
               Every document is a browsable MCP resource at{' '}
-              <code className="font-mono text-neutral-300">sift://doc/&#123;id&#125;</code>
-              {' '}— a templated resource with a live listing.
+              <Code>sift://doc/&#123;id&#125;</Code> — a templated resource with
+              a live listing of all 84 entries.
             </p>
           </div>
-          <div className="rounded-xl bg-surface ring-1 ring-edge px-4 py-3">
-            <h3 className="text-[13px] font-semibold text-neutral-200">
+          <div>
+            <h3 className="font-display text-[19px] tracking-[-0.01em]">
               Prompts
             </h3>
-            <p className="mt-1 text-[12.5px] text-neutral-400 leading-relaxed">
-              The <code className="font-mono text-neutral-300">research</code>{' '}
-              prompt drives a grounded, multi-query investigation of any topic
-              against the corpus.
+            <p className="mt-1.5 text-[13.5px] text-ink/70 leading-relaxed">
+              The <Code>research</Code> prompt drives a grounded, multi-query
+              investigation of any topic against the corpus.
             </p>
           </div>
         </section>
 
-        {/* Architecture */}
-        <section className="mt-8 rounded-xl bg-surface ring-1 ring-edge p-4">
-          <h2 className="text-sm font-semibold text-neutral-200 mb-2">
+        {/* How it works */}
+        <section className="mt-11 rise" style={{ animationDelay: '260ms' }}>
+          <h2 className="font-display text-[24px] tracking-[-0.015em]">
             How it works
           </h2>
-          <pre className="text-[11.5px] font-mono text-neutral-400 overflow-x-auto leading-relaxed">
-{`  MCP client ──Streamable HTTP──▶  /mcp  (this server)
+          <div className="mt-3 rounded-lg bg-code px-5 py-4">
+            <pre className="font-mono text-[11.5px] leading-relaxed text-[#cdc8bd] overflow-x-auto">
+{`  MCP client ──Streamable HTTP──▶  /mcp
                                     │
                                     ├─ tools · resources · prompts
                                     └─ lib/search.ts
@@ -173,19 +184,34 @@ export default async function Home() {
                                         ▼
                             Postgres + pgvector (Neon)
                             HNSW · full-text · RRF fusion`}
-          </pre>
-          <p className="mt-2.5 text-[12px] text-neutral-500 leading-relaxed">
+            </pre>
+          </div>
+          <p className="mt-3 text-[13px] text-muted leading-relaxed">
             Built with the official MCP TypeScript SDK and{' '}
-            <code className="font-mono">mcp-handler</code> on Next.js. The
-            transport is stateless Streamable HTTP — the current MCP standard —
-            so the server runs as ordinary serverless functions.
+            <Code>mcp-handler</Code> on Next.js. The transport is stateless
+            Streamable HTTP — the current MCP standard — so the server runs as
+            ordinary serverless functions.
           </p>
         </section>
 
-        <footer className="mt-8 pt-5 border-t border-edge-soft text-[11px] text-neutral-600">
-          Conduit · an MCP server over a pgvector retrieval engine.
+        <footer className="mt-12 pt-6 border-t border-line font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+          Conduit — an MCP server over a pgvector retrieval engine
         </footer>
-      </div>
+      </main>
     </div>
+  );
+}
+
+function Label({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">
+      {children}
+    </span>
+  );
+}
+
+function Code({ children }: { children: React.ReactNode }) {
+  return (
+    <code className="font-mono text-[0.92em] text-accent">{children}</code>
   );
 }

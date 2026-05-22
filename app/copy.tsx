@@ -12,7 +12,7 @@ export function Copy({ text }: { text: string }) {
           setTimeout(() => setDone(false), 1400);
         });
       }}
-      className="shrink-0 text-[11px] font-mono rounded-md ring-1 ring-edge px-2 py-1 text-neutral-400 hover:text-white hover:ring-brand/50 transition"
+      className="shrink-0 text-[11px] font-mono uppercase tracking-[0.1em] px-2.5 py-1 rounded text-muted hover:text-accent transition"
     >
       {done ? 'copied' : 'copy'}
     </button>
