@@ -93,7 +93,7 @@ export default async function Home() {
           <p className="text-[13px] text-neutral-400 mb-2.5 leading-relaxed">
             Add this to <code className="font-mono text-neutral-300">claude_desktop_config.json</code>,
             or open the endpoint in any MCP client (try the companion{' '}
-            <a href="https://probe-mcp.vercel.app" target="_blank" rel="noreferrer" className="text-brand hover:underline">MCP inspector</a>).
+            <a href="https://probe-topaz.vercel.app" target="_blank" rel="noreferrer" className="text-brand hover:underline">MCP inspector</a>).
           </p>
           <div className="rounded-xl bg-surface ring-1 ring-edge overflow-hidden">
             <div className="flex items-center justify-between px-4 py-2 border-b border-edge-soft">
